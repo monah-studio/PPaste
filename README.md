@@ -44,13 +44,15 @@ python src/ppaste.py
 
 ---
 
-## 🔧 技术栈
+## 🙏 Credits / 致谢
 
-| 库 | 用途 |
-|----|------|
-| [rumps](https://github.com/jaredks/rumps) | macOS 菜单栏框架 |
-| [pyobjc](https://pypi.org/project/pyobjc/) | NSPasteboard API |
-| [Pillow](https://python-pillow.org/) | 图标生成 |
+| Project | Role |
+|---------|------|
+| [rumps](https://github.com/jaredks/rumps) | macOS menu bar framework |
+| [PyObjC](https://github.com/ronaldoussoren/pyobjc) | Python-macOS bridge |
+| [Pillow](https://python-pillow.org/) | Icon generation |
+| [pyperclip](https://github.com/asweigart/pyperclip) | Cross-platform clipboard access |
+| [Apple NSPasteboard](https://developer.apple.com/documentation/appkit/nspasteboard) | macOS pasteboard API |
 
 ---
 
