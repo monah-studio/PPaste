@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PastePlain — Strip formatting from clipboard, paste plain text."""
+"""PPaste — Strip formatting from clipboard, paste plain text."""
 
 import rumps
 import threading
@@ -65,12 +65,12 @@ def create_icon():
     # "x" and "t" hint
     draw.rectangle([8, 18, 24, 20], fill=(100, 120, 220, 200))
     
-    path = os.path.join(tempfile.gettempdir(), "pasteplain_icon.png")
+    path = os.path.join(tempfile.gettempdir(), "ppaste_icon.png")
     img.save(path, "PNG")
     return path
 
 
-class PastePlain(rumps.App):
+class PPaste(rumps.App):
     def __init__(self):
         icon_path = create_icon()
         super().__init__("P", icon=icon_path, template=False)
@@ -90,7 +90,7 @@ class PastePlain(rumps.App):
             else:
                 self.title = "📋 (empty)"
         except:
-            self.title = "📋 PastePlain"
+            self.title = "📋 PPaste"
         
         # Refresh menu
         self._build_menu()
@@ -118,7 +118,7 @@ class PastePlain(rumps.App):
     def _do_strip(self):
         text = get_plain_text()
         if not text.strip():
-            main_thread(lambda: rumps.notification("PastePlain", "⚠️ 剪贴板为空", "请先复制内容"))
+            main_thread(lambda: rumps.notification("PPaste", "⚠️ 剪贴板为空", "请先复制内容"))
             return
         
         # Strip common formatting artifacts
@@ -127,7 +127,7 @@ class PastePlain(rumps.App):
         set_plain_text(cleaned)
         main_thread(lambda: self.update_title())
         main_thread(lambda: rumps.notification(
-            "PastePlain", "✅ 已去格式", f"{len(cleaned)} chars → plain text"))
+            "PPaste", "✅ 已去格式", f"{len(cleaned)} chars → plain text"))
     
     def action_strip_paste(self, _):
         """Strip formatting, copy, then paste."""
@@ -136,7 +136,7 @@ class PastePlain(rumps.App):
     def _do_strip_paste(self):
         text = get_plain_text()
         if not text.strip():
-            main_thread(lambda: rumps.notification("PastePlain", "⚠️ 剪贴板为空", "请先复制内容"))
+            main_thread(lambda: rumps.notification("PPaste", "⚠️ 剪贴板为空", "请先复制内容"))
             return
         
         cleaned = self._clean_text(text)
@@ -146,11 +146,11 @@ class PastePlain(rumps.App):
         try:
             paste_now()
             main_thread(lambda: rumps.notification(
-                "PastePlain", "✅ 已去格式并粘贴",
+                "PPaste", "✅ 已去格式并粘贴",
                 f"{len(cleaned)} chars → stripped → pasted"))
         except Exception as e:
             main_thread(lambda: rumps.notification(
-                "PastePlain", "⚠️ 粘贴失败", str(e)[:50]))
+                "PPaste", "⚠️ 粘贴失败", str(e)[:50]))
     
     def _clean_text(self, text):
         """Remove common rich text artifacts."""
@@ -169,5 +169,5 @@ class PastePlain(rumps.App):
 
 
 if __name__ == "__main__":
-    app = PastePlain()
+    app = PPaste()
     app.run()

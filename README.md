@@ -1,5 +1,5 @@
 
-<h1 align="center">PastePlain ✂️</h1>
+<h1 align="center">PPaste ✂️</h1>
 
 <p align="center">
   <b>Strip formatting. Paste plain. — One-click from your menu bar.</b><br>
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/monah-studio/PastePlain/stargazers"><img src="https://img.shields.io/github/stars/monah-studio/PastePlain?style=for-the-badge&logo=github" alt="Stars"></a>
+  <a href="https://github.com/monah-studio/PPaste/stargazers"><img src="https://img.shields.io/github/stars/monah-studio/PPaste?style=for-the-badge&logo=github" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT"></a>
   <img src="https://img.shields.io/badge/macOS-✓-blue?logo=apple" alt="macOS">
   <img src="https://img.shields.io/badge/Python-3.9+-green?logo=python" alt="Python">
@@ -27,10 +27,10 @@
 ## 🚀 安装
 
 ```bash
-git clone https://github.com/monah-studio/PastePlain.git
-cd PastePlain
+git clone https://github.com/monah-studio/PPaste.git
+cd PPaste
 pip install -r requirements.txt
-python src/pasteplain.py
+python src/ppaste.py
 ```
 
 ---
